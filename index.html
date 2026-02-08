@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Happy Propose Day Sabaina 💐</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif}
+body{min-height:100vh;background:linear-gradient(135deg,#fdf2f8 0%,#fce7f3 50%,#ffe4e6 100%);overflow-x:hidden;color:#831843}
+.hearts-bg{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden}
+.floating-heart{position:absolute;font-size:20px;opacity:0.6;animation:float 12s infinite linear}
+@keyframes float{0%{transform:translateY(100vh) rotate(0deg);opacity:0}10%{opacity:0.6}90%{opacity:0.6}100%{transform:translateY(-100vh) rotate(360deg);opacity:0}}
+.container{position:relative;z-index:10;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:15px}
+.card{background:rgba(255,255,255,0.95);border-radius:25px;padding:25px 20px;max-width:100%;width:100%;max-width:450px;box-shadow:0 20px 40px rgba(219,39,119,0.2);text-align:center}
+h1{font-size:2rem;color:#db2777;margin-bottom:10px}
+h2{font-size:1.5rem;color:#db2777;margin-bottom:10px}
+.subtitle{font-size:1.1rem;color:#be185d;margin-bottom:15px}
+.insta-note{background:linear-gradient(135deg,#f9a8d4,#f472b6);color:white;padding:10px 15px;border-radius:12px;font-size:0.85rem;margin-bottom:15px;display:inline-block}
+.photo-box{margin:15px 0;border-radius:15px;overflow:hidden;box-shadow:0 10px 25px rgba(219,39,119,0.2);border:3px solid white}
+.photo-box img{width:100%;height:auto;max-height:300px;object-fit:cover;display:block}
+.photo-dots{display:flex;justify-content:center;gap:6px;margin-top:10px}
+.dot{width:8px;height:8px;border-radius:50%;background:#f9a8d4;cursor:pointer}
+.dot.active{background:#db2777;transform:scale(1.2)}
+.message{font-size:1rem;color:#9d174d;margin:15px 0;line-height:1.6}
+.btn{border:none;padding:16px 35px;font-size:1.1rem;border-radius:50px;cursor:pointer;font-weight:700;margin:8px;transition:transform 0.2s;display:inline-block;text-decoration:none;-webkit-appearance:none}
+.btn:active{transform:scale(0.95)}
+.btn-primary{background:linear-gradient(135deg,#ec4899,#f43f5e);color:white;box-shadow:0 8px 20px rgba(236,72,153,0.4)}
+.btn-secondary{background:#f3f4f6;color:#9ca3af;border:2px solid #e5e7eb}
+.section{display:none}
+.section.active{display:block;animation:fadeIn 0.5s}
+@keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.quiz-box{background:white;border-radius:15px;padding:20px;margin:15px 0}
+.progress-bar{display:flex;gap:6px;margin-bottom:15px;justify-content:center}
+.prog-dot{width:25px;height:5px;background:#fce7f3;border-radius:3px}
+.prog-dot.correct{background:#22c55e}
+.prog-dot.wrong{background:#ef4444}
+.prog-dot.current{background:#db2777}
+.question{font-size:1.1rem;color:#831843;margin-bottom:15px;font-weight:600}
+.option{background:#fdf2f8;border:2px solid transparent;padding:14px;margin:8px 0;border-radius:12px;cursor:pointer;font-size:1rem;color:#9d174d;display:block;width:100%;text-align:left;font-weight:500}
+.option.correct{background:#dcfce7;border-color:#22c55e}
+.option.wrong{background:#fee2e2;border-color:#ef4444}
+.hidden-box{background:linear-gradient(135deg,#fce7f3,#fbcfe8);border-radius:20px;padding:30px;margin:15px 0;border:3px solid #f9a8d4;cursor:pointer}
+.hidden-msg{opacity:0;transform:scale(0.8);transition:all 0.5s;margin-top:15px;padding:20px;background:white;border-radius:15px;font-size:1.2rem;color:#db2777;font-weight:600;line-height:1.5}
+.hidden-msg.show{opacity:1;transform:scale(1)}
+.memory-lane{background:linear-gradient(135deg,#fef3c7,#fde68a);border-radius:15px;padding:20px;margin:15px 0;border:3px solid #f59e0b;text-align:left}
+.memory-item{padding:10px 0;border-bottom:1px dashed #f59e0b;color:#92400e;font-size:0.95rem}
+.memory-item:last-child{border-bottom:none}
+.love-meter{margin:20px 0}
+.meter-bar{height:35px;background:#fce7f3;border-radius:20px;overflow:hidden;position:relative;border:2px solid #f9a8d4}
+.meter-fill{height:100%;background:linear-gradient(90deg,#f472b6,#db2777,#be185d);width:0%;transition:width 2s ease;border-radius:20px}
+.meter-text{margin-top:15px;color:#db2777;font-weight:600;font-size:1.1rem;min-height:30px}
+.final-buttons{display:flex;gap:15px;justify-content:center;margin-top:25px;flex-wrap:wrap;min-height:80px}
+#yesBtn{transform-origin:center}
+#noBtn.moving{position:fixed!important;z-index:1000}
+.success{display:none;position:fixed;inset:0;background:linear-gradient(135deg,#fce7f3,#ffe4e6);z-index:1000;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center}
+.success.active{display:flex}
+.success-box{background:white;border-radius:25px;padding:30px 25px;max-width:400px;box-shadow:0 25px 50px rgba(219,39,119,0.2)}
+.big-emoji{font-size:3.5rem;margin-bottom:15px;animation:bounce 1.5s infinite}
+@keyframes bounce{0%,100%{transform:scale(1) rotate(-5deg)}50%{transform:scale(1.2) rotate(5deg)}}
+.confetti{position:fixed;pointer-events:none;z-index:9999}
+</style>
+</head>
+<body>
+<div class="hearts-bg" id="heartsBg"></div>
+<div class="container">
+<div class="card">
+
+<!-- INTRO -->
+<div class="section active" id="introSection">
+<div class="insta-note">💌 We met on Instagram, but my heart knew instantly</div>
+<h1>Happy Propose Day 💐</h1>
+<p class="subtitle">Sabaina, I have something special to ask you 💖</p>
+<div class="photo-box">
+<img id="mainPhoto" src="https://i.postimg.cc/KvrrDfj3/IMG-20260208-132936-0683.jpg" alt="Sabaina">
+</div>
+<div class="photo-dots" id="photoDots"></div>
+<p class="message">Even though we've only met through Instagram, you've become my everything. Every message from you makes my heart skip a beat. Will you make me the happiest person?</p>
+<button class="btn btn-primary" onclick="goToQuiz()">Start Our Journey 💕</button>
+</div>
+
+<!-- QUIZ -->
+<div class="section" id="quizSection">
+<h2>How Well Do You Know Me? 💕</h2>
+<p class="subtitle">Answer from your heart, my love</p>
+<div class="progress-bar" id="progressBar"></div>
+<div class="quiz-box" id="quizBox">
+<div class="question" id="questionText"></div>
+<div id="optionsContainer"></div>
+</div>
+<div id="quizDone" style="display:none">
+<div style="font-size:2.5rem;margin:10px 0">🎉</div>
+<p style="color:#db2777;font-size:1.2rem;font-weight:600">You got <span id="scoreVal">0</span>/5 correct!</p>
+<p style="color:#9d174d;margin:10px 0">No matter the score, I love you endlessly 💕</p>
+<button class="btn btn-primary" onclick="goToSecret()" style="margin-top:15px">Next 💕</button>
+</div>
+</div>
+
+<!-- SECRET MESSAGE -->
+<div class="section" id="secretSection">
+<h2>Secret Message 💕</h2>
+<p class="subtitle">Tap the box to reveal my heart</p>
+<div class="hidden-box" onclick="revealMsg()">
+<div style="font-size:3rem;margin-bottom:10px">💌</div>
+<p style="color:#831843;font-weight:600">Tap to Open!</p>
+</div>
+<div class="hidden-msg" id="secretMsg">
+💕 Sabaina, I love you more than words can express 💕<br>
+You are my dream come true, my forever and always 🌹<br>
+I can't wait to meet you in person and hold your hand 🤝💕
+</div>
+<button class="btn btn-primary" id="secretNext" style="display:none;margin-top:15px" onclick="goToMemory()">Next 💕</button>
+</div>
+
+<!-- MEMORY -->
+<div class="section" id="memorySection">
+<h2>Our Memories 💕</h2>
+<p class="subtitle">Every moment with you is precious</p>
+<div class="memory-lane">
+<div class="memory-item">💌 <strong>First DM:</strong> The day my life changed forever</div>
+<div class="memory-item">📞 <strong>First Call:</strong> When I heard your beautiful voice</div>
+<div class="memory-item">😂 <strong>First Laugh:</strong> When you made me smile</div>
+<div class="memory-item">💕 <strong>First "I Love You":</strong> The best moment</div>
+<div class="memory-item">💍 <strong>Today:</strong> When you said YES!</div>
+</div>
+<button class="btn btn-primary" onclick="goToMeter()" style="margin-top:15px">Next 💕</button>
+</div>
+
+<!-- LOVE METER -->
+<div class="section" id="meterSection">
+<h2>My Love for You 💕</h2>
+<p class="subtitle">How deep is my love?</p>
+<div class="love-meter">
+<div class="meter-bar"><div class="meter-fill" id="meterFill"></div></div>
+<p class="meter-text" id="meterText">Click to measure my love! 💕</p>
+</div>
+<button class="btn btn-primary" onclick="fillMeter()" id="meterBtn">Measure Love 💕</button>
+<button class="btn btn-primary" id="meterNext" style="display:none;margin-top:10px" onclick="goToGameChoice()">Continue 💕</button>
+</div>
+
+<!-- GAME CHOICE -->
+<div class="section" id="gameChoiceSection">
+<h2>Bonus: Play a Game? 🎮</h2>
+<p class="subtitle">Want to play or go to proposal?</p>
+<div style="background:white;border-radius:15px;padding:25px;margin:20px 0">
+<div style="font-size:3rem;margin-bottom:15px">🎮</div>
+<p style="color:#9d174d;margin-bottom:20px;line-height:1.5">I made a special game for you!<br>Or skip to the big question 💕</p>
+<a href="https://your-game-website.github.io" class="btn btn-primary" style="margin:5px;display:inline-block">Play Game 🎮</a>
+<button class="btn btn-secondary" onclick="goToFinal()" style="margin:5px">Skip to Proposal 💍</button>
+</div>
+</div>
+
+<!-- FINAL -->
+<div class="section" id="finalSection">
+<div style="font-size:4rem;margin-bottom:15px;animation:bounce 2s infinite">💍</div>
+<h1 style="font-size:1.8rem">Sabaina, My Love 💕</h1>
+<p class="message" style="font-size:1.15rem;font-weight:600;line-height:1.7">
+From the moment we started talking on Instagram,<br>
+I knew you were special.<br>
+You've become my best friend, my happiness, my everything.<br><br>
+Will you do me the honor of being mine?<br>
+Will you be my girlfriend, my partner, my forever? 💕
+</p>
+<div class="final-buttons">
+<button class="btn btn-primary" id="yesBtn" onclick="sayYes()" style="font-size:1.2rem;padding:18px 40px">Yes, I Will! 💖</button>
+<button class="btn btn-secondary" id="noBtn" onclick="moveNo()" style="font-size:1.1rem;padding:16px 35px">No 🙈</button>
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- SUCCESS -->
+<div class="success" id="successScreen">
+<div class="success-box">
+<div class="big-emoji">💕🎉💍</div>
+<h1 style="color:#db2777;margin-bottom:10px;font-size:1.8rem">She Said YES! 🎉</h1>
+<p style="color:#9d174d;font-size:1.1rem;line-height:1.6">
+Sabaina, you made me the happiest person! 💕<br>
+Thank you for saying yes!<br>
+From Instagram DMs to Forever 💕<br>
+I love you more than words can say! 🌹
+</p>
+<div style="background:linear-gradient(135deg,#fef3c7,#fde68a);border-radius:15px;padding:20px;margin:20px 0;border:3px solid #f59e0b">
+<h3 style="color:#92400e;margin-bottom:10px">💝 Our Love Story</h3>
+<p style="color:#92400e;font-size:0.9rem;line-height:1.5">
+💌 First Message: Fate brought us together<br>
+📱 Instagram: Where our story began<br>
+💕 Today: You said YES!<br>
+🌹 Forever: Our promise
+</p>
+</div>
+<button class="btn btn-primary" onclick="location.reload()" style="margin-top:10px">Watch Again 🔄</button>
+</div>
+</div>
+
+<script>
+const photos=['https://i.postimg.cc/KvrrDfj3/IMG-20260208-132936-0683.jpg','https://i.postimg.cc/7LQNTL6L/IMG-20260208-132939-0461.jpg','https://i.postimg.cc/TY8C9hcK/6cb4bfce14bcb09b93625f58414c3f97.jpg','https://i.postimg.cc/vZr7XzZk/IMG-20251214-020050-487.webp','https://i.postimg.cc/nzJh24M5/IMG-20260208-132951-0631.jpg','https://i.postimg.cc/nhNzjbxb/IMG-20260208-132947-0303.jpg','https://i.postimg.cc/YqqjTz8m/IMG-20260208-132942-0271.jpg'];
+const questions=[{q:"When is MY birthday?",options:["June 21, 2008","July 21, 2008","June 12, 2008"],correct:0},{q:"When did I first propose?",options:["Dec 14, 2025","Feb 8, 2026","Dec 25, 2025"],correct:0},{q:"What do I love most about you?",options:["Your smile","Everything","Your laugh"],correct:1},{q:"What do I want forever?",options:["Friendship","Memories","You"],correct:2},{q:"Where did we first meet?",options:["Instagram","Facebook","Twitter"],correct:0}];
+let currentPhoto=0,currentQ=0,score=0,yesSize=1,noCount=0;
+(function init(){createHearts();initPhotos()})();
+function createHearts(){const c=document.getElementById('heartsBg'),e=['💕','💖','💗','💓','💝','🌹','✨'];for(let i=0;i<15;i++){const h=document.createElement('div');h.className='floating-heart';h.textContent=e[Math.floor(Math.random()*e.length)];h.style.left=Math.random()*100+'%';h.style.animationDelay=Math.random()*12+'s';h.style.fontSize=(15+Math.random()*20)+'px';c.appendChild(h)}}
+function initPhotos(){const d=document.getElementById('photoDots');photos.forEach((_,i)=>{const x=document.createElement('div');x.className='dot'+(i===0?' active':'');x.onclick=()=>setPhoto(i);d.appendChild(x)});setInterval(()=>{currentPhoto=(currentPhoto+1)%photos.length;setPhoto(currentPhoto)},3000)}
+function setPhoto(i){currentPhoto=i;document.getElementById('mainPhoto').src=photos[i];document.querySelectorAll('.dot').forEach((d,j)=>d.classList.toggle('active',j===i))}
+function showSection(id){document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0)}
+function goToQuiz(){showSection('quizSection');initQuiz()}
+function initQuiz(){currentQ=0;score=0;const b=document.getElementById('progressBar');b.innerHTML='';questions.forEach((_,i)=>{const d=document.createElement('div');d.className='prog-dot'+(i===0?' current':'');b.appendChild(d)});document.getElementById('quizBox').style.display='block';document.getElementById('quizDone').style.display='none';loadQ()}
+function loadQ(){const q=questions[currentQ];document.getElementById('questionText').textContent=q.q;const c=document.getElementById('optionsContainer');c.innerHTML='';q.options.forEach((o,i)=>{const b=document.createElement('button');b.className='option';b.textContent=o;b.onclick=function(){checkA(i,this)};c.appendChild(b)})}
+function checkA(s,b){const q=questions[currentQ],o=document.querySelectorAll('.option'),d=document.querySelectorAll('.prog-dot');o.forEach((x,i)=>{x.onclick=null;x.style.pointerEvents='none';if(i===q.correct){x.classList.add('correct');x.innerHTML+=' ✅'}else if(i===s){x.classList.add('wrong');x.innerHTML+=' ❌'}});d[currentQ].classList.remove('current');if(s===q.correct){score++;d[currentQ].classList.add('correct')}else{d[currentQ].classList.add('wrong')}setTimeout(()=>{currentQ++;if(currentQ<questions.length){d[currentQ].classList.add('current');loadQ()}else{document.getElementById('quizBox').style.display='none';document.getElementById('quizDone').style.display='block';document.getElementById('scoreVal').textContent=score}},1200)}
+function goToSecret(){showSection('secretSection')}
+function revealMsg(){document.getElementById('secretMsg').classList.add('show');document.getElementById('secretNext').style.display='inline-block'}
+function goToMemory(){showSection('memorySection')}
+function goToMeter(){showSection('meterSection')}
+function fillMeter(){document.getElementById('meterFill').style.width='100%';document.getElementById('meterText').innerHTML='❤️ INFINITE ❤️<br>My love has no limits!';document.getElementById('meterText').style.color='#db2777';document.getElementById('meterBtn').style.display='none';setTimeout(()=>document.getElementById('meterNext').style.display='inline-block',1000)}
+function goToGameChoice(){showSection('gameChoiceSection')}
+function goToFinal(){showSection('finalSection')}
+function moveNo(){noCount++;const y=document.getElementById('yesBtn'),n=document.getElementById('noBtn');yesSize+=0.4;y.style.transform=`scale(${yesSize})`;const m=['Are you sure? 🥺','Really? 💔','Think again! 💭','Pretty please? 🥹','My heart 💔','Give me chance? 🙏','I love you! 💕','Don\'t break heart 💔'];n.textContent=m[Math.min(noCount-1,m.length-1)];const mx=window.innerWidth-n.offsetWidth-30,my=window.innerHeight-n.offsetHeight-30;n.classList.add('moving');n.style.left=Math.random()*mx+'px';n.style.top=Math.random()*my+'px';if(noCount>6){y.style.transform='scale(2.2)';y.style.padding='22px 50px';y.textContent='YES! 💖'}}
+function sayYes(){document.getElementById('successScreen').classList.add('active');for(let i=0;i<80;i++)setTimeout(()=>{const c=document.createElement('div');c.style.cssText=`width:${10+Math.random()*10}px;height:${10+Math.random()*10}px;background:${['#ec4899','#f472b6','#fbbf24','#ef4444','#22c55e'][Math.floor(Math.random()*5)]};left:${Math.random()*100}vw;top:-20px;border-radius:50%;position:fixed;z-index:9999;pointer-events:none`;document.body.appendChild(c);c.animate([{transform:'translateY(0) rotate(0deg)',opacity:1},{transform:`translateY(${window.innerHeight+100}px) rotate(${Math.random()*720}deg)`,opacity:0}],{duration:3000}).onfinish=()=>c.remove()},i*25)}
+</script>
+</body>
+</html>
+
